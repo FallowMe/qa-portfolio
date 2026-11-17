@@ -1,4 +1,4 @@
-# QA Portfolio — Manual Testing & Selenium Java
+# Tomas Ščerbinskas — QA Portfolio
 
 I am studying Software Testing at TECHIN and building practical skills in manual testing and UI test automation with Java and Selenium WebDriver.
 
