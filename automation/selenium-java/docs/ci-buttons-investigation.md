@@ -30,12 +30,12 @@ The JUnit extension handles test-method and beforeEach exceptions, before `@Afte
 2. Completed: full local Maven regression passed 11/11, including all three ButtonsTest scenarios, at 14:53:25 +02:00. No assertion was weakened.
 3. Completed: local-only controlled failure produced screenshot.png, page.html and diagnostics.txt while retaining AssertionFailedError. The diagnostic text and screenshot were reviewed; the original assertion was restored and its targeted run passed (1/1, exit code 0). The reviewed diff contains the original expected message. HTML contents were not separately reviewed.
 4. Completed: diagnostic commit `43fd24d` was published and run with `buttons_only=true`. Both report and diagnostic artifacts were uploaded; 1/3 tests passed.
-5. Evidence reviewed: both timeouts followed a 76 CSS-pixel layout shift and mouse events hit the wrong targets. A targeted readiness/stability wait is proposed below; validation is pending.
-6. Run the complete local and CI suites after any confirmed fix; record the exact tested commit, actual results and remaining limitations before merging.
+5. Evidence reviewed: both timeouts followed a 76 CSS-pixel layout shift and mouse events hit the wrong targets. A targeted readiness/stability wait was implemented and validated as recorded below.
+6. Completed: targeted CI repeat checks and full local/CI regression after the additional OpenCart fix; see the [execution record](test-execution.md).
 
 ## Current status
 
-Reproduced twice on CI before instrumentation and again on diagnostic commit `43fd24d`. The immediate failure mechanism is confirmed by event and geometry evidence. The specific resource triggering the layout shift is not proven. The proposed correction is not yet validated. Test count and original expected results are unchanged.
+Reproduced twice on CI before instrumentation and again on diagnostic commit `43fd24d`. The immediate failure mechanism is confirmed by event and geometry evidence. The specific resource triggering the layout shift is not proven. The correction passed three targeted Linux CI runs (9/9 executions) and both subsequent full-suite ButtonsTest runs. Test count and original expected results are unchanged.
 
 The Windows reference trace recorded a stable button center (327, 242), `hitIsButton=true` at all three snapshots and 11 trusted events ending in `dblclick` targeting `doubleClickBtn`. The expected message appeared. The Linux trace below provides the comparison.
 
@@ -52,8 +52,8 @@ The Windows reference trace recorded a stable button center (327, 242), `hitIsBu
 
 Both buttons shifted down 76 CSS pixels while their viewport and horizontal coordinates remained unchanged. The before/after center hit-tests were true, but the mouse events reached the old coordinates. The double-click screenshot also shows the selected Buttons heading. The immediate mechanism is a layout/interaction timing race, not a missing native event or a demonstrated application-message defect. The final DOM contains a header image without explicit width/height attributes; late image loading is a plausible contributor, not a proven trigger.
 
-### Proposed correction (validation pending)
+### Implemented correction
 
 Before double and context clicks, wait for the header image load/error to complete, fonts to settle, and the clickable button's in-view center to be unobstructed with unchanged geometry and viewport across observations spanning at least one second. Reset stability tracking when the geometry changes, the button is unavailable, or the center is obstructed. Use the existing explicit wait budget and native Selenium Actions, without retrying clicks, forcing JavaScript clicks, removing elements or changing assertions. A later layout shift between the last observation and the action remains possible.
 
-First validate all three ButtonsTest scenarios locally, then rerun the targeted CI job on the new commit after publication approval. If it passes, repeat targeted CI and perform a full local and CI regression before requesting merge. If it fails, inspect fresh diagnostic evidence. No successful post-correction execution is claimed.
+The correction was published as `89e408f`. Local ButtonsTest passed 3/3, and [CI run #7](https://github.com/FallowMe/qa-portfolio/actions/runs/47655111318) passed 3/3 in each of three attempts. Full CI #8 passed all three ButtonsTest scenarios but encountered a separate OpenCart fixture error. After the OpenCart correction, full local regression and [CI run #10](https://github.com/FallowMe/qa-portfolio/actions/runs/47657371565) both passed 11/11. See the [execution record](test-execution.md) for the exact source identities and limitations. The specific resource triggering the layout shift remains unconfirmed.

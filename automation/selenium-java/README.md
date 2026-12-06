@@ -6,7 +6,7 @@ The project includes OpenCart page objects and 11 UI test scenarios for OpenCart
 
 ## Status
 
-On 2026-12-06, all 11 tests passed locally after the registration confirmation fix, locator refactor and added state-transition checks. Three documented DynamicPropertiesTest runs passed (3/3 each). GitHub Actions compilation passed; two Linux headless UI runs each passed 9/11 tests (two ButtonsTest errors). The root cause is not yet confirmed. With the new diagnostic instrumentation, all 11 local tests passed at 14:53 +02:00; a controlled assertion failure produced three evidence files, and the restored test passed. Diagnostic upload in CI and the Linux timeout root cause remain unverified. See the [execution record](docs/test-execution.md) for the scope of each run and limitations.
+On 2026-12-06, the full suite passed 11/11 on Windows and 11/11 in [Linux headless CI](https://github.com/FallowMe/qa-portfolio/actions/runs/47657371565) at commit `b68e67f`. Earlier CI runs passed 9/11, then 10/11. Failure diagnostics identified a DemoQA layout/interaction race and an OpenCart stale element during registration fixture verification. Targeted ButtonsTest repeat checks passed 9/9 across three runs at `89e408f`. See the [execution record](docs/test-execution.md) for the complete history and limitations.
 
 ## Tools
 
@@ -45,7 +45,7 @@ See the [scenario catalogue](docs/test-scenarios.md) for IDs, methods and expect
 | `OpenCartTestBase` | OpenCart navigation, unique demo data and account setup for login tests |
 | Test classes | Scenario flow and expected-result assertions |
 
-OpenCart uses POM with PageFactory. The short DemoQA exercises keep locators in the test classes to demonstrate explicit waits and Selenium Actions. See [source structure and exercise origins](docs/project-structure.md).
+OpenCart uses POM with PageFactory and a locator-based wait for the registration success message, re-resolving stale elements before reading the text. The short DemoQA exercises keep locators in the test classes to demonstrate explicit waits and Selenium Actions; double and context clicks wait for stable, unobstructed button geometry. See [source structure and exercise origins](docs/project-structure.md).
 
 ## Run locally
 
@@ -86,7 +86,7 @@ Maven writes test reports under `target/surefire-reports/` (ignored by Git). Whe
 
 ## Continuous integration
 
-The [GitHub Actions workflow](../../.github/workflows/selenium-java.yml) compiles test sources on relevant pushes and pull requests targeting `main`. Live browser execution is separate and opt-in via `workflow_dispatch` with `run_live_tests=true`, because the full suite creates demo OpenCart accounts. Select `buttons_only=true` to investigate the three ButtonsTest scenarios without creating accounts. Surefire reports and available failure diagnostics are uploaded separately, including on failure. Local evidence capture has been demonstrated for a controlled assertion failure; the diagnostic workflow and artifact upload still require CI validation. Compilation alone does not establish passing UI tests.
+The [GitHub Actions workflow](../../.github/workflows/selenium-java.yml) compiles test sources on relevant pushes and pull requests targeting `main`. Live browser execution is separate and opt-in via `workflow_dispatch` with `run_live_tests=true`, because the full suite creates demo OpenCart accounts. Select `buttons_only=true` to investigate the three ButtonsTest scenarios without creating accounts. Surefire reports and available failure diagnostics are uploaded separately, including on failure. Local capture was verified with a controlled assertion failure; CI capture and artifact upload were verified on runs #5 and #8. The full UI suite passed on run #10. Compilation alone does not establish passing UI tests.
 
 ## Test data and external dependencies
 

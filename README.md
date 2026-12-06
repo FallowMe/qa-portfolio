@@ -25,7 +25,7 @@ An ongoing educational project documenting my transition from manual testing to 
 
 **Design:** Page Object Model (POM), PageFactory initialization, shared browser setup and cleanup, ID/CSS/XPath locators, explicit waits and assertions.
 
-**Latest observed local run (2026-12-06, 14:53 +02:00):** 11/11 tests passed with failure-diagnostics instrumentation. A controlled assertion failure produced a screenshot, HTML and diagnostic metadata; the restored test passed. Earlier GitHub Actions compilation passed, but two Linux headless UI runs each passed 9/11 tests. Two DemoQA mouse-action timeouts remain under investigation. See the [execution record](automation/selenium-java/docs/test-execution.md) for details.
+**Latest validation (2026-12-06):** 11/11 tests passed locally on Windows and 11/11 passed in [Linux headless CI](https://github.com/FallowMe/qa-portfolio/actions/runs/47657371565) at commit `b68e67f`. Three targeted CI runs of ButtonsTest passed 9/9 test executions after the layout-stability fix. Automatic failure diagnostics and artifact upload were verified. See the [execution record](automation/selenium-java/docs/test-execution.md) for the failure history, source identity and remaining limitations.
 
 - [Project details and architecture](automation/selenium-java/README.md)
 - [Scenario catalogue and expected results](automation/selenium-java/docs/test-scenarios.md)

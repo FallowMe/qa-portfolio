@@ -35,7 +35,7 @@ Source: merge commit [`531c101`](https://github.com/FallowMe/qa-portfolio/commit
 
 Both manual live executions used Linux, Chrome 158.0.8127.88, Java 21 configured in CI and headless Chrome. Both failed in `ButtonsTest` (DQ-06 and DQ-07): `TimeoutException` while waiting for `doubleClickMessage` and `rightClickMessage`. All other scenarios passed. Surefire report upload succeeded. The CDP 158/155 warning persisted; causality is not established.
 
-The [CI mouse-action investigation](ci-buttons-investigation.md) records the hypotheses, evidence-collection design and next validation steps. No fix or passing CI UI execution is claimed.
+The [CI mouse-action investigation](ci-buttons-investigation.md) records the hypotheses, evidence-collection design and next validation steps. At this baseline stage, no fix or passing CI UI execution had been established; subsequent results are recorded below.
 
 ## Stage 2 local diagnostic validation — 2026-12-06
 
@@ -47,7 +47,39 @@ The [CI mouse-action investigation](ci-buttons-investigation.md) records the hyp
 
 The full run used Windows 10 and the local feature branch based on `531c101`; the diagnostic record reports Java 26.0.2.1, headless Chrome 158.0.8127.91 and a 1424 x 849 CSS pixel viewport. The controlled failure recorded an unobstructed button center (327, 242) at all three snapshots, 11 trusted mouse events ending in `dblclick`, and the expected application message. The screenshot and diagnostic text were reviewed; HTML file creation was observed but its contents were not separately reviewed. The deliberate failure was removed and the restored assertion passed.
 
-The tested working tree was not committed and no exact source fingerprint was captured at execution time. The later exported diff and new file contents matched the diagnostic patch after normalizing terminal display encoding. No diagnostic CI run, Linux root cause, or functional fix has been confirmed.
+The tested working tree was not committed and no exact source fingerprint was captured at execution time. The later exported diff and new file contents matched the diagnostic patch after normalizing terminal display encoding. At the end of this local-only stage, CI diagnosis and functional fixes had not yet been validated; see the subsequent results below.
+
+## Stage 2 CI diagnosis and final regression — 2026-12-06
+
+| Execution | Tested source | Tests | Passed | Failures | Errors | Skipped |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Diagnostic ButtonsTest #5](https://github.com/FallowMe/qa-portfolio/actions/runs/47653742939) | `43fd24d` | 3 | 1 | 0 | 2 | 0 |
+| [ButtonsTest #7 attempt 1](https://github.com/FallowMe/qa-portfolio/actions/runs/47655111318/job/146099718603) | `89e408f` | 3 | 3 | 0 | 0 | 0 |
+| [ButtonsTest #7 attempt 2](https://github.com/FallowMe/qa-portfolio/actions/runs/47655111318/job/146100550852) | `89e408f` | 3 | 3 | 0 | 0 | 0 |
+| [ButtonsTest #7 attempt 3](https://github.com/FallowMe/qa-portfolio/actions/runs/47655111318/job/146100911486) | `89e408f` | 3 | 3 | 0 | 0 | 0 |
+| [Full CI #8](https://github.com/FallowMe/qa-portfolio/actions/runs/47655898103/job/146102174607) | `89e408f` | 11 | 10 | 0 | 1 | 0 |
+| Full local Maven, 15:48:21 +02:00 | Uncommitted OpenCart fix based on `89e408f` | 11 | 11 | 0 | 0 | 0 |
+| [Full CI #10](https://github.com/FallowMe/qa-portfolio/actions/runs/47657371565/job/146106843830) | `b68e67f8d624868f84d770232299d0501cabb609` | 11 | 11 | 0 | 0 | 0 |
+
+Targeted run #5 confirmed a 76 CSS-pixel layout shift and wrong mouse-event targets. After adding a resource-readiness and geometry-stability wait, the three targeted CI runs passed (9/9 executions, 22.21 s, 10.24 s and 29.69 s per ButtonsTest class). All three ButtonsTest scenarios also passed in both subsequent full CI runs. See the [mouse-action investigation](ci-buttons-investigation.md). These observations do not guarantee permanent stability.
+
+### OpenCart registration fixture race
+
+Full CI #8 failed in `LoginTest.userCannotLoginWithIncorrectPassword()` before the login action: `createAccountAndLogout()` called `assertAccountCreated()`, which called `AccountSuccessPage.getSuccessMessage()` and `BasePage.text()` (line 31). A `StaleElementReferenceException` occurred during `isDisplayed` on `#content p`. The [diagnostic artifact](https://github.com/FallowMe/qa-portfolio/actions/runs/47655898103/artifacts/15990451211) recorded the account success URL, Linux, Java 21.0.13.1 and Chrome 158.0.8127.88. Raw OpenCart evidence was omitted by design. The exact DOM change trigger is unknown; no incorrect-password application defect was demonstrated.
+
+The targeted fix in `AccountSuccessPage` waits for the account success URL, then locates `#content p` on each explicit-wait poll and retries the lookup/read if a stale element is detected. Existing expected results and test count are unchanged; the registration submission is not retried. The three local login tests passed, followed by the full local and CI suites.
+
+### Final observed full-suite results
+
+| Class | Windows passed | Windows class time (s) | Linux passed | Linux class time (s) |
+| --- | ---: | ---: | ---: | ---: |
+| ButtonsTest | 3/3 | 9.349 | 3/3 | 8.088 |
+| DynamicPropertiesTest | 3/3 | 21.74 | 3/3 | 19.60 |
+| ProgressBarTest | 1/1 | 12.15 | 1/1 | 11.87 |
+| LoginTest | 3/3 | 19.30 | 3/3 | 9.711 |
+| RegisterTest | 1/1 | 5.396 | 1/1 | 12.50 |
+
+Windows: Maven `test`, 14 Java files compiled with release 21, BUILD SUCCESS in 73 s. Local source identity is based on the supplied diff and run output; an exact source fingerprint at execution was not captured. Linux: `mvn -B test -Dheadless=true -DfailIfNoTests=true`, Chrome 158.0.8127.88, BUILD SUCCESS in 67 s; full workflow duration 93 s. Compile job and Surefire upload succeeded. [CI report artifact](https://github.com/FallowMe/qa-portfolio/actions/runs/47657371565/artifacts/15990698675) (retention limited). The CDP 158/155 warning persisted; it did not prevent these passing runs. Public demo dependencies remain a source of variability. UI execution remains manual opt-in, not a required automatic PR check. At validation time PR #2 was open and main remained `531c101`; the final UI run tested the feature commit above.
 
 ## Historical validation — 2026-11-09
 
