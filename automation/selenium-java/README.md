@@ -6,7 +6,7 @@ The project includes OpenCart page objects and 11 UI test scenarios for OpenCart
 
 ## Status
 
-Java source files and Maven configuration are included. Compilation, test discovery and live application results are tracked separately in the [execution record](docs/test-execution.md); published source does not imply a passing live run.
+On 2026-12-06, all 11 tests passed locally after the registration confirmation fix, locator refactor and added state-transition checks. Three documented DynamicPropertiesTest runs passed (3/3 each). GitHub Actions execution has not yet been verified. See the [execution record](docs/test-execution.md) for the scope of each run and limitations.
 
 ## Tools
 
@@ -81,6 +81,10 @@ Optional system properties:
 | `chrome.noSandbox` | `false` | Isolated-container fallback only when Chrome's sandbox cannot run |
 
 Maven writes test reports under `target/surefire-reports/` (ignored by Git).
+
+## Continuous integration
+
+The [GitHub Actions workflow](../../.github/workflows/selenium-java.yml) compiles test sources on relevant pushes and pull requests targeting `main`. Live browser execution is separate and opt-in via `workflow_dispatch` with `run_live_tests=true`, because the suite creates demo OpenCart accounts. Surefire reports are uploaded after the live job, including on failure. CI execution has not yet been verified; compilation alone does not establish passing UI tests.
 
 ## Test data and external dependencies
 

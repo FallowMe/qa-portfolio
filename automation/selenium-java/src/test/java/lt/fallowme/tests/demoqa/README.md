@@ -1,5 +1,5 @@
 # demoqa source files
 
 - [ButtonsTest.java](ButtonsTest.java) — Normal, double and context clicks with message assertions.
-- [DynamicPropertiesTest.java](DynamicPropertiesTest.java) — Enabled, visible and CSS colour checks.
+- [DynamicPropertiesTest.java](DynamicPropertiesTest.java) — Initial and final enabled, visible and CSS colour states.
 - [ProgressBarTest.java](ProgressBarTest.java) — Completion and reset assertions.

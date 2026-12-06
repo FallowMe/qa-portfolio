@@ -6,18 +6,18 @@ All Java files below are included under `src/test/java`; this is a test-only Mav
 | --- | --- |
 | `pom.xml` | Java release, test dependencies and Maven plugins |
 | `src/test/java/lt/fallowme/base/TestBase.java` | Chrome lifecycle, headless configuration and explicit wait |
-| `src/test/java/lt/fallowme/pages/opencart/AccountSuccessPage.java` | Account-creation heading |
+| `src/test/java/lt/fallowme/pages/opencart/AccountSuccessPage.java` | Registration confirmation message, document title and URL |
 | `src/test/java/lt/fallowme/pages/opencart/BasePage.java` | PageFactory setup and wait-aware click/type/text helpers |
 | `src/test/java/lt/fallowme/pages/opencart/HomePage.java` | My Account, Login and Register navigation |
 | `src/test/java/lt/fallowme/pages/opencart/LoginPage.java` | Login fields, submit action and warning text |
 | `src/test/java/lt/fallowme/pages/opencart/MyAccountPage.java` | Account heading and logout |
 | `src/test/java/lt/fallowme/pages/opencart/RegisterPage.java` | Registration fields, privacy checkbox and Continue |
 | `src/test/java/lt/fallowme/tests/demoqa/ButtonsTest.java` | Normal, double and context clicks with message assertions |
-| `src/test/java/lt/fallowme/tests/demoqa/DynamicPropertiesTest.java` | Enabled, visible and CSS colour checks |
+| `src/test/java/lt/fallowme/tests/demoqa/DynamicPropertiesTest.java` | Initial and final enabled, visible and CSS colour states |
 | `src/test/java/lt/fallowme/tests/demoqa/ProgressBarTest.java` | Completion and reset assertions |
 | `src/test/java/lt/fallowme/tests/opencart/LoginTest.java` | Three independent positive/negative login checks |
-| `src/test/java/lt/fallowme/tests/opencart/OpenCartTestBase.java` | OpenCart URL, synthetic test data and account setup |
-| `src/test/java/lt/fallowme/tests/opencart/RegisterTest.java` | Registration and success-heading assertion |
+| `src/test/java/lt/fallowme/tests/opencart/OpenCartTestBase.java` | OpenCart URL, synthetic test data, account setup and shared registration assertions |
+| `src/test/java/lt/fallowme/tests/opencart/RegisterTest.java` | Registration and confirmation assertions |
 
 ## Selected uploaded exercises
 

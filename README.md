@@ -2,7 +2,7 @@
 
 I am studying Software Testing at TECHIN and building practical skills in manual testing and UI test automation with Java and Selenium WebDriver.
 
-This portfolio presents my test documentation, defect reports, team testing experience and ongoing automation learning. My goal is to start my career as a Junior QA Engineer / Software Tester.
+This portfolio presents educational and practice-based QA projects, test documentation, defect reports and team testing experience. I am seeking a Junior QA Engineer / Software Tester role.
 
 ## Portfolio overview
 
@@ -23,9 +23,9 @@ An ongoing educational project documenting my transition from manual testing to 
 | OpenCart | Positive and negative login scenarios; registration with unique test data |
 | DemoQA | Delayed visibility, enabled state, colour changes, progress bar completion/reset and mouse interactions |
 
-**Design:** Page Object Model (POM), PageFactory initialization, shared browser setup and cleanup, CSS/XPath locators, explicit waits and assertions.
+**Design:** Page Object Model (POM), PageFactory initialization, shared browser setup and cleanup, ID/CSS/XPath locators, explicit waits and assertions.
 
-**Publication status:** Java source files and `pom.xml` are included. See the [execution record](automation/selenium-java/docs/test-execution.md) for the actual validation results and environment limitations.
+**Latest observed local run (2026-12-06):** 11/11 tests passed after the registration fix, locator refactor and state-transition improvements. Three documented DynamicPropertiesTest runs passed (3/3 each). GitHub Actions execution has not yet been verified. See the [execution record](automation/selenium-java/docs/test-execution.md) for details.
 
 - [Project details and architecture](automation/selenium-java/README.md)
 - [Scenario catalogue and expected results](automation/selenium-java/docs/test-scenarios.md)
@@ -53,7 +53,7 @@ Testing activities included:
 
 During the project I created **6 Jira bug reports** for confirmed issues and also communicated smaller visual inconsistencies directly with developers.
 
-#### Project Materials
+### Project materials
 
 - [Full QA Case Study](team-projects/myteam-web-application-testing.md)
 - [Testing Evidence](team-projects/evidence/README.md)
@@ -76,7 +76,7 @@ Testing activities included:
 - Responsive testing
 - Test documentation
 
-#### Portfolio Materials
+### Portfolio materials
 
 - [Exploratory Testing Report](exploratory-testing/todomvc-exploratory-testing.md)
 - [Accessibility Bug Reports](bug-reports/todomvc-accessibility-bugs.md)
@@ -94,12 +94,7 @@ Testing activities included:
 | Automation learning | Java, Selenium WebDriver, JUnit Jupiter, Maven, POM and explicit waits |
 | Tools and collaboration | Jira, Git/GitHub, Chrome DevTools, Figma, Pixel Perfect Pro and team QA workflows |
 
-## About
+## Contact
 
-This portfolio contains educational and practice-based software testing work.
-
-I am currently studying Software Testing at TECHIN and developing practical QA skills through individual and team-based projects, including my transition from manual testing to UI test automation with Selenium Java.
-
-My current goal is to start my career as a **Junior QA Engineer / Software Tester**.
-
-More testing projects and examples will be added as I continue developing my QA skills.
+- [LinkedIn](https://www.linkedin.com/in/tomas-scerbinskas)
+- [GitHub](https://github.com/FallowMe)

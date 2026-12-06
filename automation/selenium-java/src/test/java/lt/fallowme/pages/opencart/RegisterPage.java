@@ -9,22 +9,22 @@ public class RegisterPage extends BasePage {
         super(driver);
     }
 
-    @FindBy(xpath = "//input[@id='input-firstname']")
+    @FindBy(id = "input-firstname")
     private WebElement firstNameInput;
 
-    @FindBy(xpath = "//input[@id='input-lastname']")
+    @FindBy(id = "input-lastname")
     private WebElement lastNameInput;
 
-    @FindBy(xpath = "//input[@id='input-email']")
+    @FindBy(id = "input-email")
     private WebElement emailInput;
 
-    @FindBy(xpath = "//input[@id='input-telephone']")
+    @FindBy(id = "input-telephone")
     private WebElement phoneInput;
 
-    @FindBy(xpath = "//input[@id='input-password']")
+    @FindBy(id = "input-password")
     private WebElement passwordInput;
 
-    @FindBy(xpath = "//input[@id='input-confirm']")
+    @FindBy(id = "input-confirm")
     private WebElement confirmPasswordInput;
 
     @FindBy(xpath = "//input[@name='agree']")
