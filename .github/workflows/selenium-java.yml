@@ -1,0 +1,73 @@
+name: Selenium Java CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'automation/selenium-java/**'
+      - '.github/workflows/selenium-java.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'automation/selenium-java/**'
+      - '.github/workflows/selenium-java.yml'
+  workflow_dispatch:
+    inputs:
+      run_live_tests:
+        description: 'Run all live UI tests (creates demo OpenCart accounts)'
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    name: Compile test sources (no UI execution)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: automation/selenium-java
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: automation/selenium-java/pom.xml
+      - run: mvn -B clean test-compile
+
+  live-ui:
+    name: Live UI tests (manual opt-in)
+    if: github.event_name == 'workflow_dispatch' && inputs.run_live_tests
+    needs: compile
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: automation/selenium-java
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: automation/selenium-java/pom.xml
+      - run: google-chrome --version
+      - run: mvn -B test -Dheadless=true -DfailIfNoTests=true
+      - name: Upload Surefire reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: selenium-test-reports
+          path: automation/selenium-java/target/surefire-reports/
+          retention-days: 14
+          if-no-files-found: warn

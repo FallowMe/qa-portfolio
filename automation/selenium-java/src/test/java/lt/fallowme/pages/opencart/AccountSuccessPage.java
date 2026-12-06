@@ -10,10 +10,18 @@ public class AccountSuccessPage extends BasePage {
         super(driver);
     }
 
-    @FindBy(xpath = "//h1[normalize-space()='Your Account Has Been Created!']")
-    private WebElement accountCreatedTitle;
+    @FindBy(css = "#content p")
+    private WebElement successMessage;
 
-    public String getAccountCreatedTitle() {
-        return text(accountCreatedTitle);
+    public String getSuccessMessage() {
+        return text(successMessage);
+    }
+
+    public String getPageTitle() {
+        return driver.getTitle();
+    }
+
+    public String getCurrentUrl() {
+        return driver.getCurrentUrl();
     }
 }

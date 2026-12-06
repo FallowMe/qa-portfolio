@@ -1,0 +1,55 @@
+Selenium Java portfolio — local validation, 2026-12-06 (Europe/Vilnius)
+Source: user-provided Maven output and IntelliJ debugging results.
+This is a selected, sanitized summary, not a raw Surefire report.
+
+Baseline — 12:17:22 +02:00
+HEAD verified before edits: d9cf7078d8d8c4e95ba699ec5d5fa83585a652af
+13 Java files compiled with release 21.
+Tests run: 11, Passed: 8, Failures: 0, Errors: 3, Skipped: 0
+BUILD FAILURE; total Maven time 02:14
+ButtonsTest: 3 passed; DynamicPropertiesTest: 3 passed; ProgressBarTest: 1 passed
+LoginTest: 1 passed, 2 errors; RegisterTest: 1 error
+Common error: TimeoutException while waiting for the incorrect success h1.
+OC-01 and OC-03 did not reach login assertions because fixture setup stopped.
+
+Debug observation:
+Document title: Your Account Has Been Created!
+h1 texts: Your Store, Account
+Visible #content p: Congratulations! Your new account has been successfully created!
+URL: https://opencart.abstracta.us/index.php?route=account/success
+A registration succeeded; the expected document title was incorrectly used as an h1 locator.
+
+After registration confirmation fix — 13:12:41 +02:00
+Local feature branch; uncommitted changes based on d9cf7078.
+Targeted JUnit RegisterTest: 1 passed; process exit code 0.
+13 Java files compiled with release 21.
+ButtonsTest: 3 passed (9.166 s)
+DynamicPropertiesTest: 3 passed (21.35 s)
+ProgressBarTest: 1 passed (12.01 s)
+LoginTest: 3 passed (18.99 s)
+RegisterTest: 1 passed (5.339 s)
+Tests run: 11, Passed: 11, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS; total Maven time 01:11
+CDP warning: Chrome CDP 158, nearest supported version 155.
+
+After remaining improvements — 13:35:53 +02:00
+Local feature branch; uncommitted changes based on d9cf7078.
+13 Java files compiled with release 21.
+ButtonsTest: 3 passed (10.20 s)
+DynamicPropertiesTest: 3 passed (20.93 s)
+ProgressBarTest: 1 passed (12.21 s)
+LoginTest: 3 passed (18.96 s)
+RegisterTest: 1 passed (5.290 s)
+Tests run: 11, Passed: 11, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS; total Maven time 01:13
+CDP warning: Chrome CDP 158, nearest supported version 155.
+
+DynamicPropertiesTest repeat checks — IntelliJ JUnit screenshots
+Additional documented run 1: 3/3 passed (24.739 s), exit code 0.
+Additional documented run 2: 3/3 passed (23.498 s), exit code 0.
+Including the final Maven run: 9/9 executions across three documented runs.
+One other run was reported without a retained screenshot; not counted.
+No instability observed in these three runs; future flakiness is not ruled out.
+
+Limitations: exact source fingerprint was not captured at execution time.
+No successful CI run is claimed.
