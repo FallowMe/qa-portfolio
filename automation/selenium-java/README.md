@@ -6,7 +6,7 @@ The project includes OpenCart page objects and 11 UI test scenarios for OpenCart
 
 ## Status
 
-On 2026-12-06, all 11 tests passed locally after the registration confirmation fix, locator refactor and added state-transition checks. Three documented DynamicPropertiesTest runs passed (3/3 each). GitHub Actions execution has not yet been verified. See the [execution record](docs/test-execution.md) for the scope of each run and limitations.
+On 2026-12-06, all 11 tests passed locally after the registration confirmation fix, locator refactor and added state-transition checks. Three documented DynamicPropertiesTest runs passed (3/3 each). GitHub Actions compilation passed; two Linux headless UI runs each passed 9/11 tests (two ButtonsTest errors). The root cause is not yet confirmed. With the new diagnostic instrumentation, all 11 local tests passed at 14:53 +02:00; a controlled assertion failure produced three evidence files, and the restored test passed. Diagnostic upload in CI and the Linux timeout root cause remain unverified. See the [execution record](docs/test-execution.md) for the scope of each run and limitations.
 
 ## Tools
 
@@ -39,6 +39,7 @@ See the [scenario catalogue](docs/test-scenarios.md) for IDs, methods and expect
 | Component | Responsibility |
 | --- | --- |
 | `TestBase` | A new Chrome session per test, explicit wait and null-safe browser cleanup |
+| `FailureDiagnostics` | JUnit exception handlers collecting evidence before browser cleanup |
 | `BasePage` | PageFactory initialization and reusable wait-aware page actions |
 | OpenCart page objects | Home navigation, login, registration, account heading/logout and account-creation confirmation |
 | `OpenCartTestBase` | OpenCart navigation, unique demo data and account setup for login tests |
@@ -66,6 +67,7 @@ mvn test -Dheadless=false
 Run selected tests:
 
 ```bash
+mvn test -Dtest=ButtonsTest
 mvn test -Dtest=ButtonsTest,DynamicPropertiesTest,ProgressBarTest
 mvn test -Dtest=LoginTest,RegisterTest
 ```
@@ -80,11 +82,11 @@ Optional system properties:
 | `opencart.url` | `https://opencart.abstracta.us/` | Use a compatible OpenCart 2 demo or local instance |
 | `chrome.noSandbox` | `false` | Isolated-container fallback only when Chrome's sandbox cannot run |
 
-Maven writes test reports under `target/surefire-reports/` (ignored by Git).
+Maven writes test reports under `target/surefire-reports/` (ignored by Git). When a test or its `@BeforeEach` fails, the JUnit extension attempts to write `diagnostics.txt` under `target/failure-diagnostics/` before browser cleanup. The three public DemoQA exercise URLs are allowlisted for screenshot and HTML capture; other sites receive metadata only. Mouse-event and hit-test observations are collected for the two affected ButtonsTest scenarios. Do not use this evidence collector with personal accounts or publish raw artifacts without review. See [CI mouse-action investigation](docs/ci-buttons-investigation.md).
 
 ## Continuous integration
 
-The [GitHub Actions workflow](../../.github/workflows/selenium-java.yml) compiles test sources on relevant pushes and pull requests targeting `main`. Live browser execution is separate and opt-in via `workflow_dispatch` with `run_live_tests=true`, because the suite creates demo OpenCart accounts. Surefire reports are uploaded after the live job, including on failure. CI execution has not yet been verified; compilation alone does not establish passing UI tests.
+The [GitHub Actions workflow](../../.github/workflows/selenium-java.yml) compiles test sources on relevant pushes and pull requests targeting `main`. Live browser execution is separate and opt-in via `workflow_dispatch` with `run_live_tests=true`, because the full suite creates demo OpenCart accounts. Select `buttons_only=true` to investigate the three ButtonsTest scenarios without creating accounts. Surefire reports and available failure diagnostics are uploaded separately, including on failure. Local evidence capture has been demonstrated for a controlled assertion failure; the diagnostic workflow and artifact upload still require CI validation. Compilation alone does not establish passing UI tests.
 
 ## Test data and external dependencies
 

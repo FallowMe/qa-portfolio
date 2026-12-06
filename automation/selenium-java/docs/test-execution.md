@@ -20,7 +20,34 @@ After applying the remaining improvements, Maven compiled 13 Java files (release
 
 DynamicPropertiesTest also passed two additional documented IntelliJ JUnit runs (3/3 each, 24.739 s and 23.498 s; process exit code 0). Including the final Maven run, 9/9 test executions passed across three documented runs. No instability was observed in this sample; this does not establish that the tests are never flaky. Another successful run was reported by the tester but no screenshot was retained; it is not included in the documented count.
 
-See the [local validation summary](../evidence/validation-summary-2026-12-06.txt). Results are based on supplied Maven output and IntelliJ screenshots. The final tested working tree was not committed and its exact source fingerprint was not captured at execution time. **CI execution remains unverified.**
+See the [local validation summary](../evidence/validation-summary-2026-12-06.txt). Results are based on supplied Maven output and IntelliJ screenshots. The final tested working tree was not committed and its exact source fingerprint was not captured at execution time. The subsequent CI runs tested the merged commit documented below.
+
+## GitHub Actions validation — 2026-12-06
+
+Source: merge commit [`531c101`](https://github.com/FallowMe/qa-portfolio/commit/531c1018c8907142b027724ab1bc795596064c89) for the two live attempts; PR compilation tested `2617138`.
+
+| CI execution | Tests | Passed | Failures | Errors | Skipped | Result |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [PR compile](https://github.com/FallowMe/qa-portfolio/actions/runs/47648072290) | Not run | — | — | — | — | Compile PASS |
+| [Main compile](https://github.com/FallowMe/qa-portfolio/actions/runs/47648402053) | Not run | — | — | — | — | Compile PASS |
+| [Live UI attempt 1](https://github.com/FallowMe/qa-portfolio/actions/runs/47648576194/job/146079252353) | 11 | 9 | 0 | 2 | 0 | BUILD FAILURE |
+| [Live UI attempt 2](https://github.com/FallowMe/qa-portfolio/actions/runs/47648576194/job/146081699555) | 11 | 9 | 0 | 2 | 0 | BUILD FAILURE |
+
+Both manual live executions used Linux, Chrome 158.0.8127.88, Java 21 configured in CI and headless Chrome. Both failed in `ButtonsTest` (DQ-06 and DQ-07): `TimeoutException` while waiting for `doubleClickMessage` and `rightClickMessage`. All other scenarios passed. Surefire report upload succeeded. The CDP 158/155 warning persisted; causality is not established.
+
+The [CI mouse-action investigation](ci-buttons-investigation.md) records the hypotheses, evidence-collection design and next validation steps. No fix or passing CI UI execution is claimed.
+
+## Stage 2 local diagnostic validation — 2026-12-06
+
+| Check | Observed result |
+| --- | --- |
+| Full Maven run, 14:53:25 +02:00 | 14 Java source files compiled (release 21); 11/11 passed, zero failures, errors or skipped; BUILD SUCCESS; 74 s |
+| Controlled double-click assertion failure, 14:55 +02:00 | Expected failure; original AssertionFailedError retained; screenshot.png, page.html and diagnostics.txt generated |
+| Restored double-click test, 15:01 +02:00 | 1/1 passed; IntelliJ exit code 0; 5.365 s total |
+
+The full run used Windows 10 and the local feature branch based on `531c101`; the diagnostic record reports Java 26.0.2.1, headless Chrome 158.0.8127.91 and a 1424 x 849 CSS pixel viewport. The controlled failure recorded an unobstructed button center (327, 242) at all three snapshots, 11 trusted mouse events ending in `dblclick`, and the expected application message. The screenshot and diagnostic text were reviewed; HTML file creation was observed but its contents were not separately reviewed. The deliberate failure was removed and the restored assertion passed.
+
+The tested working tree was not committed and no exact source fingerprint was captured at execution time. The later exported diff and new file contents matched the diagnostic patch after normalizing terminal display encoding. No diagnostic CI run, Linux root cause, or functional fix has been confirmed.
 
 ## Historical validation — 2026-11-09
 

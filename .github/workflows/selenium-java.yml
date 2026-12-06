@@ -14,8 +14,13 @@ on:
   workflow_dispatch:
     inputs:
       run_live_tests:
-        description: 'Run all live UI tests (creates demo OpenCart accounts)'
+        description: 'Run live UI tests (full suite creates demo OpenCart accounts)'
         required: true
+        default: false
+        type: boolean
+      buttons_only:
+        description: 'Run only DemoQA ButtonsTest (no OpenCart accounts)'
+        required: false
         default: false
         type: boolean
 
@@ -62,12 +67,25 @@ jobs:
           cache: maven
           cache-dependency-path: automation/selenium-java/pom.xml
       - run: google-chrome --version
-      - run: mvn -B test -Dheadless=true -DfailIfNoTests=true
+      - name: Run complete UI suite
+        if: ${{ !inputs.buttons_only }}
+        run: mvn -B test -Dheadless=true -DfailIfNoTests=true
+      - name: Run ButtonsTest only
+        if: ${{ inputs.buttons_only }}
+        run: mvn -B test -Dtest=ButtonsTest -Dheadless=true -DfailIfNoTests=true
       - name: Upload Surefire reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: selenium-test-reports
+          name: selenium-test-reports-attempt-${{ github.run_attempt }}
           path: automation/selenium-java/target/surefire-reports/
           retention-days: 14
           if-no-files-found: warn
+      - name: Upload failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: selenium-failure-diagnostics-attempt-${{ github.run_attempt }}
+          path: automation/selenium-java/target/failure-diagnostics/
+          retention-days: 7
+          if-no-files-found: ignore
