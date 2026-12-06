@@ -29,12 +29,31 @@ The JUnit extension handles test-method and beforeEach exceptions, before `@Afte
 1. Completed: applied the patch on a new local branch based on `531c101`; the Maven test goal compiled all 14 Java files (release 21).
 2. Completed: full local Maven regression passed 11/11, including all three ButtonsTest scenarios, at 14:53:25 +02:00. No assertion was weakened.
 3. Completed: local-only controlled failure produced screenshot.png, page.html and diagnostics.txt while retaining AssertionFailedError. The diagnostic text and screenshot were reviewed; the original assertion was restored and its targeted run passed (1/1, exit code 0). The reviewed diff contains the original expected message. HTML contents were not separately reviewed.
-4. After publication approval, push the diagnostic branch and use the workflow's manual live-run option on that branch. Use `buttons_only=true` if available; otherwise the full opt-in run creates three demo OpenCart accounts. Verify the Surefire artifact and (if a failure occurs) the separate diagnostic artifact. No capture is expected for a passing run.
-5. If the timeout recurs, inspect the failure evidence and make a targeted fix only when supported. If it does not recur, document that observation without claiming a root cause or proof of stability.
+4. Completed: diagnostic commit `43fd24d` was published and run with `buttons_only=true`. Both report and diagnostic artifacts were uploaded; 1/3 tests passed.
+5. Evidence reviewed: both timeouts followed a 76 CSS-pixel layout shift and mouse events hit the wrong targets. A targeted readiness/stability wait is proposed below; validation is pending.
 6. Run the complete local and CI suites after any confirmed fix; record the exact tested commit, actual results and remaining limitations before merging.
 
 ## Current status
 
-Reproduced twice on CI before instrumentation; root cause unconfirmed. This change is diagnostic instrumentation, not a confirmed functional fix. Test count and original expected results are unchanged. Local validation passed as documented in [the execution record](test-execution.md); the diagnostic branch has not yet been published or run in CI.
+Reproduced twice on CI before instrumentation and again on diagnostic commit `43fd24d`. The immediate failure mechanism is confirmed by event and geometry evidence. The specific resource triggering the layout shift is not proven. The proposed correction is not yet validated. Test count and original expected results are unchanged.
 
-The Windows reference trace recorded a stable button center (327, 242), `hitIsButton=true` at all three snapshots and 11 trusted events ending in `dblclick` targeting `doubleClickBtn`. The expected message appeared. Compare the Linux trace against this reference before altering interaction logic; the observations do not establish the Linux root cause.
+The Windows reference trace recorded a stable button center (327, 242), `hitIsButton=true` at all three snapshots and 11 trusted events ending in `dblclick` targeting `doubleClickBtn`. The expected message appeared. The Linux trace below provides the comparison.
+
+## CI diagnostic findings — 2026-12-06
+
+- [Targeted CI run #5](https://github.com/FallowMe/qa-portfolio/actions/runs/47653742939), commit `43fd24d42717e96869c7bd539cff12cfdff42034`: 3 tests, 1 passed, 0 failures, 2 errors, 0 skipped. Compilation and both artifact uploads succeeded.
+- Linux, Java 21.0.13.1, Chrome 158.0.8127.88, headless viewport 1440 x 857 CSS pixels.
+- [Diagnostic artifact](https://github.com/FallowMe/qa-portfolio/actions/runs/47653742939/artifacts/15989546576) contained screenshot, HTML and diagnostics for each error; both HTML snapshots lacked the expected messages. Artifact retention is limited.
+
+| Scenario | Center before | Center after | Observed event target |
+| --- | --- | --- | --- |
+| Double click | (336, 166) | (336, 242) | `H1`, trusted `dblclick` at (336, 166) |
+| Context click | (329, 228) | (329, 304) | `doubleClickBtn`, trusted `contextmenu` at (329, 228) |
+
+Both buttons shifted down 76 CSS pixels while their viewport and horizontal coordinates remained unchanged. The before/after center hit-tests were true, but the mouse events reached the old coordinates. The double-click screenshot also shows the selected Buttons heading. The immediate mechanism is a layout/interaction timing race, not a missing native event or a demonstrated application-message defect. The final DOM contains a header image without explicit width/height attributes; late image loading is a plausible contributor, not a proven trigger.
+
+### Proposed correction (validation pending)
+
+Before double and context clicks, wait for the header image load/error to complete, fonts to settle, and the clickable button's in-view center to be unobstructed with unchanged geometry and viewport across observations spanning at least one second. Reset stability tracking when the geometry changes, the button is unavailable, or the center is obstructed. Use the existing explicit wait budget and native Selenium Actions, without retrying clicks, forcing JavaScript clicks, removing elements or changing assertions. A later layout shift between the last observation and the action remains possible.
+
+First validate all three ButtonsTest scenarios locally, then rerun the targeted CI job on the new commit after publication approval. If it passes, repeat targeted CI and perform a full local and CI regression before requesting merge. If it fails, inspect fresh diagnostic evidence. No successful post-correction execution is claimed.

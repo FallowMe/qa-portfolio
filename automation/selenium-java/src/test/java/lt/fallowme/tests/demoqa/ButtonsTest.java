@@ -1,12 +1,16 @@
 package lt.fallowme.tests.demoqa;
 
+import java.time.Duration;
 import lt.fallowme.base.TestBase;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.StaleElementReferenceException;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -26,7 +30,7 @@ public class ButtonsTest extends TestBase {
     @Test
     void doubleClickShowsMessage() {
         try {
-            WebElement button = wait.until(ExpectedConditions.elementToBeClickable(By.id("doubleClickBtn")));
+            WebElement button = waitForStableButton("doubleClickBtn");
             recordButtonState("before double click", "doubleClickBtn");
             new Actions(driver).doubleClick(button).perform();
             recordButtonState("after double click", "doubleClickBtn");
@@ -39,7 +43,7 @@ public class ButtonsTest extends TestBase {
     @Test
     void rightClickShowsMessage() {
         try {
-            WebElement button = wait.until(ExpectedConditions.elementToBeClickable(By.id("rightClickBtn")));
+            WebElement button = waitForStableButton("rightClickBtn");
             recordButtonState("before right click", "rightClickBtn");
             new Actions(driver).contextClick(button).perform();
             recordButtonState("after right click", "rightClickBtn");
@@ -47,6 +51,64 @@ public class ButtonsTest extends TestBase {
         } finally {
             recordButtonState("after verification", "rightClickBtn");
         }
+    }
+
+    private WebElement waitForStableButton(String id) {
+        By locator = By.id(id);
+        // Observe the actual layout, rather than assuming a fixed loading delay.
+        long stableNanos = Duration.ofSeconds(1).toNanos();
+        return wait.until(new ExpectedCondition<WebElement>() {
+            private String lastPosition;
+            private long stableSince;
+
+            @Override
+            public WebElement apply(WebDriver browser) {
+                try {
+                    WebElement button = ExpectedConditions.elementToBeClickable(locator).apply(browser);
+                    if (button == null) {
+                        lastPosition = null;
+                        return null;
+                    }
+                    String position = (String) ((JavascriptExecutor) browser).executeScript("""
+                            const button = arguments[0];
+                            const logo = document.querySelector('header img');
+                            // The header image has no fixed dimensions in the observed DOM.
+                            // Wait for its load/error to finish and for fonts to settle.
+                            if (!logo || !logo.complete || (document.fonts && document.fonts.status !== 'loaded')) {
+                                return null;
+                            }
+                            const rect = button.getBoundingClientRect();
+                            const left = Math.max(0, rect.left), right = Math.min(innerWidth, rect.right);
+                            const top = Math.max(0, rect.top), bottom = Math.min(innerHeight, rect.bottom);
+                            if (right <= left || bottom <= top) return null;
+                            const hit = document.elementFromPoint(Math.floor((left + right) / 2),
+                                Math.floor((top + bottom) / 2));
+                            if (!hit || !button.contains(hit)) return null;
+                            return JSON.stringify([rect.x, rect.y, rect.width, rect.height,
+                                innerWidth, innerHeight, scrollX, scrollY]);
+                            """, button);
+                    if (position == null) {
+                        lastPosition = null;
+                        return null;
+                    }
+                    long now = System.nanoTime();
+                    if (!position.equals(lastPosition)) {
+                        lastPosition = position;
+                        stableSince = now;
+                        return null;
+                    }
+                    return now - stableSince >= stableNanos ? button : null;
+                } catch (StaleElementReferenceException ignored) {
+                    lastPosition = null;
+                    return null;
+                }
+            }
+
+            @Override
+            public String toString() {
+                return "clickable, unobstructed #" + id + " with stable layout for at least 1 second";
+            }
+        });
     }
 
     private void installMouseProbe() {
