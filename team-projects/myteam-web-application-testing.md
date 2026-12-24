@@ -1,188 +1,83 @@
-# MyTeam Web Application – Team Testing Project
+# MyTeam — Team QA Case Study
 
-## Project Overview
+## Project and my role
 
-This was a team-based web development project completed during my Software Testing studies at TECHIN.
+MyTeam was a responsive, multi-page web application developed as a team project during my Software Testing studies at TECHIN. The completed application was presented to the instructor.
 
-The team developed a responsive multi-page website based on provided design requirements. My main responsibility in the project was software testing and quality assurance.
+My role was **Software Tester / QA**. I verified the implemented functionality and UI, compared the implementation with design requirements, reported defects and worked with developers on verification after changes.
 
-The completed project was presented to the instructor as the final team project.
+| Contribution | Documented scope |
+| --- | --- |
+| Defect reporting | 6 Jira defect reports described in this case study |
+| Responsive verification | Desktop, tablet and mobile layouts |
+| Development workflow | Testing individual Git branches before merge |
+| Collaboration | Direct communication with developers, retesting and regression checks |
 
-**Original team repository:**  
-https://github.com/kestas121/figma-project
+This is an educational team project. The application source code is maintained in the [original team repository](https://github.com/kestas121/figma-project); the case study describes my QA role.
 
-## My Role
+## Testing scope and approach
 
-**Software Tester / QA**
+| Area | Checks |
+| --- | --- |
+| Functional | Navigation behaviour, implemented features and section consistency |
+| UI / design | Figma comparison, alignment, positioning, spacing, text wrapping and section dimensions |
+| Responsive | Desktop, tablet and mobile layouts; content visibility, horizontal overflow, footer and navigation behaviour |
+| After changes | Retesting reported issues and regression checks around changed areas |
 
-My responsibility was to verify implemented functionality and UI, identify defects, communicate issues with developers and perform retesting after fixes.
+I used Chrome DevTools for viewport-specific checks and Pixel Perfect Pro to compare design screenshots with the implemented website.
 
-## Testing Scope
+## QA workflow
 
-I tested the application across desktop, tablet and mobile layouts.
+1. Fetch the latest changes and switch to the assigned development branch.
+2. Run the application locally.
+3. Verify the feature against the provided requirements and design.
+4. Check relevant responsive layouts.
+5. Record confirmed defects in Jira, including reproduction steps and expected versus actual behaviour.
+6. Communicate smaller visual inconsistencies directly to developers when the team's agreed workflow did not require a separate Jira ticket.
+7. Retest after developers make changes and check for regressions before the work is considered complete.
 
-The main testing areas included:
+The Git workflow included `git status`, `git fetch --prune`, `git branch -r`, `git branch -a`, `git switch`, `git switch --track origin/<branch-name>` and `git pull`.
 
-- UI testing
-- Responsive testing
-- Functional testing
-- Figma/design comparison
-- Layout and alignment checks
-- Text wrapping and spacing
-- Navigation behaviour
-- Scrolling and horizontal overflow
-- Cross-section consistency
-- Retesting after bug fixes
-- Regression checks
+Individual development branches were tested before they were merged into the main project branch.
 
-## QA Workflow
+## Defect reporting and selected evidence
 
-The project followed a branch-based Git/GitHub workflow.
+I created 6 Jira bug reports for confirmed UI, layout and responsive behaviour issues during the project. The reports included a summary, description, reproduction steps, expected and actual results, priority, related task or branch, and screenshots where useful.
 
-My typical testing process included:
+### Selected Jira report
 
-1. Fetching the latest repository changes.
-2. Switching to the development branch assigned for testing.
-3. Running the project locally.
-4. Testing the implemented feature or section.
-5. Comparing the implementation with the provided design.
-6. Checking desktop, tablet and mobile layouts where required.
-7. Reporting confirmed defects in Jira.
-8. Communicating minor visual inconsistencies directly with developers when a Jira bug was not necessary.
-9. Retesting fixes after developers updated the implementation.
-10. Performing regression checks before the work was considered complete.
+[View the selected Jira defect report (K2-55 screenshot)](evidence/jira-bug-report-k2-55.png)
 
-## Defect Reporting
+This is one example of a report documented during the team project. The original case study describes its summary, description, reproduction steps, expected and actual results, environment and supporting screenshot.
 
-During the project I created **6 Jira bug reports** for confirmed issues.
+The portfolio does not currently contain a case-specific written record of its fix, retest execution or final status. This screenshot is presented as an example of defect reporting, not as evidence of a complete verified defect lifecycle.
 
-Reported defects included UI, layout and responsive behaviour problems.
+### Responsive testing
 
-Smaller visual differences were sometimes communicated directly to developers instead of being registered as separate Jira bugs, according to the team's agreed workflow.
+[View the 768 × 1024 tablet testing screenshot](evidence/responsive-tablet-testing-768x1024.png)
 
-Bug reports included information such as:
+The check covered alignment, element positioning, text readability, content visibility and horizontal overflow at a tablet viewport.
 
-- Clear summary
-- Description
-- Steps to reproduce
-- Expected result
-- Actual result
-- Priority
-- Related task / development branch
-- Supporting screenshots where useful
+### Git branch testing
 
-## Responsive and UI Testing
+[View the Git branch testing screenshot](evidence/git-branch-testing.png)
 
-A significant part of my work focused on verifying whether the implemented pages matched the provided designs at different screen sizes.
+This illustrates the workflow used to inspect and switch to development branches and obtain the latest changes for local validation.
 
-Testing included:
+## Tools
 
-- Desktop layouts
-- Tablet layouts
-- Mobile layouts
-- Element positioning
-- Text alignment
-- Spacing
-- Section dimensions
-- Content wrapping
-- Horizontal overflow
-- Footer and navigation behaviour
+Jira, Git, GitHub, Google Chrome, Chrome DevTools, Figma, Pixel Perfect Pro and VS Code.
 
-Chrome DevTools was used to test specific viewport sizes.
+## What I learned
 
-Pixel Perfect Pro was also used to overlay design screenshots over the implemented website to identify visual differences more precisely.
+- How to integrate manual QA into a branch-based development workflow.
+- How to report actionable defects and distinguish them from minor visual inconsistencies.
+- How to verify design requirements across desktop, tablet and mobile layouts.
+- How to work with developers, retest changes and perform regression checks.
 
-## Git and Branch Testing
+## Project materials
 
-I used Git and GitHub as part of the QA workflow.
-
-Typical commands and actions included:
-
-- `git status`
-- `git fetch --prune`
-- `git branch -r`
-- `git branch -a`
-- `git switch`
-- `git switch --track origin/<branch-name>`
-- `git pull`
-
-Individual development branches were tested before changes were merged into the main project branch.
-
-This gave me practical experience working in a development workflow where QA testing was integrated with Git branches and team collaboration.
-
-## Tools Used
-
-- Jira
-- Git
-- GitHub
-- Google Chrome
-- Chrome DevTools
-- Figma
-- Pixel Perfect Pro
-- VS Code
-
-## Team Collaboration
-
-The project was completed as a team.
-
-During testing I communicated directly with developers about identified issues, clarified visual differences and verified fixes after changes were made.
-
-This project helped me practice not only finding bugs, but also deciding when an issue should be formally registered in Jira and when a small visual inconsistency could be communicated directly to the developer.
-
-## Project Evidence
-
-Selected screenshots from the testing process are included below.
-
-### Git Branch Testing
-
-[View Git branch testing screenshot](evidence/git-branch-testing.png)
-
-This screenshot shows the Git workflow used to test individual development branches, including checking remote branches, switching to the assigned branch and pulling the latest changes.
-
-### Responsive Testing – Tablet View
-
-[View responsive testing screenshot](evidence/responsive-tablet-testing-768x1024.png)
-
-This screenshot shows responsive testing performed in Chrome DevTools using a **768 × 1024** tablet viewport.
-
-The implementation was checked for layout, alignment, text positioning, content visibility and horizontal overflow.
-
-### Jira Bug Report
-
-[View Jira bug report example](evidence/jira-bug-report-k2-55.png)
-
-This screenshot shows an example of a defect reported in Jira during the project.
-
-The bug report includes:
-
-- clear issue summary;
-- description;
-- steps to reproduce;
-- expected result;
-- actual result;
-- environment details;
-- supporting screenshot.
-
-This demonstrates how confirmed issues were documented and communicated to developers during the team project.
-
-## Key Takeaways
-
-This project provided practical experience with:
-
-- Working as a tester within a development team
-- Testing individual Git branches
-- Reporting and tracking defects in Jira
-- Responsive and UI testing
-- Comparing implementation against design requirements
-- Communicating with developers
-- Retesting bug fixes
-- Performing regression checks
-- Distinguishing significant defects from minor visual differences
-
-## Repository
-
-The application source code is maintained in the original team repository:
-
-[View the team project on GitHub](https://github.com/kestas121/figma-project)
+- [Selected evidence index](evidence/README.md)
+- [Original team repository](https://github.com/kestas121/figma-project)
 
 The original design files are not included in this portfolio.
